@@ -28,6 +28,7 @@ export const cloudFragmentShader = /* glsl */ `
   uniform vec3 uSunDirection;
   uniform float uSunIntensity;
   uniform float uAmbient;
+  uniform float uLightWrap;
   uniform float uCoverageLow;
   uniform float uCoverageHigh;
   uniform float uOpacity;
@@ -47,7 +48,10 @@ export const cloudFragmentShader = /* glsl */ `
     // Same terminator as the Earth shader so clouds and surface agree.
     float dayAmount = smoothstep(-0.12, 0.18, sunDot);
 
-    vec3 dayColor = vec3(1.0) * (max(sunDot, 0.0) * uSunIntensity + uAmbient);
+    // Clouds scatter light, so they stay bright further towards the
+    // terminator than the ground does ("wrapped" diffuse lighting).
+    float diffuse = clamp((sunDot + uLightWrap) / (1.0 + uLightWrap), 0.0, 1.0);
+    vec3 dayColor = vec3(1.0) * (diffuse * uSunIntensity + uAmbient);
     vec3 color = mix(uNightColor, dayColor, dayAmount);
 
     float alpha = coverage * uOpacity * mix(uNightOpacity, 1.0, dayAmount);

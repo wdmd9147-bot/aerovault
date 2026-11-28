@@ -7,6 +7,9 @@ import { cloudFragmentShader, cloudVertexShader } from '../shaders/cloudShader'
 
 const CLOUD_MAP = '/textures/earth/earth_clouds_2048.jpg'
 
+/** Dev-only: log the cloud texture once, to confirm the layer is running. */
+let loggedLoad = false
+
 const prefersReducedMotion =
   typeof window !== 'undefined' &&
   window.matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -24,19 +27,27 @@ export function Clouds() {
     texture.colorSpace = NoColorSpace
     texture.anisotropy = gl.capabilities.getMaxAnisotropy()
     texture.needsUpdate = true
+    if (import.meta.env.DEV && !loggedLoad) {
+      loggedLoad = true
+      const { width, height } = texture.image as { width: number; height: number }
+      console.info(`[clouds] texture loaded ${width}×${height} (${CLOUD_MAP})`)
+    }
   })
 
   const uniforms = useMemo(
     () => ({
       uCloudMap: { value: cloudMap },
       uSunDirection: { value: SUN_DIRECTION.clone() },
-      uSunIntensity: { value: 1.1 },
+      uSunIntensity: { value: 1.5 },
       uAmbient: { value: 0.02 },
-      // Clear sky in the NASA map sits at ~0–0.12 (about 44% of non-polar
-      // pixels); thin cloud starts just above it, thick cloud tops near 0.75.
-      uCoverageLow: { value: 0.12 },
-      uCoverageHigh: { value: 0.72 },
-      uOpacity: { value: 0.88 },
+      uLightWrap: { value: 0.3 },
+      // Clear sky in the NASA map sits at ~0–0.10 (about 44% of non-polar
+      // pixels) and stays fully transparent. Most clouds are mid-density
+      // (0.3–0.5), so full opacity is reached at 0.55 rather than only at
+      // the brightest tops; otherwise they read as a faint grey veil.
+      uCoverageLow: { value: 0.1 },
+      uCoverageHigh: { value: 0.55 },
+      uOpacity: { value: 0.95 },
       // Faint, cool grey at night at half opacity: visible, but city lights
       // still shine through (and are dimmed only where cloud is thick).
       uNightColor: { value: new Color(0.05, 0.056, 0.072) },
