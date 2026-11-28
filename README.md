@@ -12,9 +12,13 @@ Requires Node 20.19+ (developed on Node 22).
 
 ```bash
 npm install
-npm run textures   # downloads + resizes the NASA Earth textures (one-off)
 npm run dev        # http://localhost:5173
 ```
+
+The NASA textures are committed in `public/textures/earth/`. To re-create
+them from NASA's servers, run `npm run textures -- --force`. It downloads the
+two source JPEGs (about 11 MB), checks their format and size, and writes 4096×2048
+copies. Behind an HTTPS proxy, Node 22 needs `NODE_USE_ENV_PROXY=1`.
 
 | Script | What it does |
 |---|---|
@@ -22,7 +26,7 @@ npm run dev        # http://localhost:5173
 | `npm run build` | Typecheck + production build into `dist/` |
 | `npm run preview` | Serve the production build |
 | `npm run lint` | Lint with oxlint |
-| `npm run textures` | Fetch NASA textures into `public/textures/earth/` (`-- --force` to refresh) |
+| `npm run textures` | Fetch NASA textures into `public/textures/earth/` if missing (`-- --force` to refresh) |
 
 ## Stack
 
@@ -52,8 +56,11 @@ when their milestone starts.
 
 ## Imagery credits
 
-Earth imagery: NASA Earth Observatory: Blue Marble Next Generation
-(Reto Stöckli) and Black Marble 2016 (Joshua Stevens, Suomi NPP VIIRS data
-from Miguel Román, NASA GSFC). Full details and usage terms are in
+- **Day:** Blue Marble: Next Generation (December 2004, topography &
+  bathymetry), credit **NASA Earth Observatory**.
+- **Night:** Black Marble 2016 colour map, credit **NASA's Goddard Space
+  Flight Center**.
+
+Exact source files, checksums, credit wording and NASA's usage terms are in
 [`public/textures/earth/CREDITS.md`](public/textures/earth/CREDITS.md).
 This project is not affiliated with or endorsed by NASA.

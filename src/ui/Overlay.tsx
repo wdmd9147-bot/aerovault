@@ -17,7 +17,7 @@ export function Overlay({ sceneError }: OverlayProps) {
         <div className="overlay__loader overlay__error" role="alert">
           Earth imagery could not be loaded.
           <br />
-          Run <code>npm run textures</code> to download the NASA textures.
+          Check <code>public/textures/earth/</code>, or run <code>npm run textures</code>.
         </div>
       )}
 
@@ -31,14 +31,18 @@ export function Overlay({ sceneError }: OverlayProps) {
         <p className="overlay__hint">Drag to orbit · Scroll or pinch to zoom</p>
         <p className="overlay__credit">
           Earth imagery:{' '}
-          <a href="https://visibleearth.nasa.gov/images/73909" target="_blank" rel="noreferrer">
-            Blue Marble
-          </a>{' '}
-          &amp;{' '}
-          <a href="https://visibleearth.nasa.gov/images/144898" target="_blank" rel="noreferrer">
-            Black Marble
+          <a
+            href="https://science.nasa.gov/earth/earth-observatory/blue-marble-next-generation/"
+            target="_blank"
+            rel="noreferrer"
+          >
+            Blue Marble: Next Generation
           </a>
-          , NASA Earth Observatory
+          , NASA Earth Observatory ·{' '}
+          <a href="https://svs.gsfc.nasa.gov/30876/" target="_blank" rel="noreferrer">
+            Black Marble 2016
+          </a>
+          , NASA Goddard Space Flight Center
         </p>
       </footer>
     </div>
