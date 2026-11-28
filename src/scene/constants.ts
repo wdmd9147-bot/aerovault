@@ -13,6 +13,19 @@ export const EARTH_AXIAL_TILT = (23.44 * Math.PI) / 180
  */
 export const EARTH_ROTATION_SPEED = 0.03
 
+/**
+ * Cloud shell radius. 1.006 ≈ 38 km above the surface at real scale: higher
+ * than real clouds (≤ ~15 km), but enough to avoid depth artefacts and give a
+ * hint of parallax without looking detached.
+ */
+export const CLOUD_RADIUS = EARTH_RADIUS * 1.006
+
+/**
+ * Extra rotation of the clouds relative to the surface (radians per second),
+ * on top of Earth's spin, so weather visibly drifts over the continents.
+ */
+export const CLOUD_DRIFT_SPEED = EARTH_ROTATION_SPEED * 0.1
+
 /** Direction *towards* the Sun in world space (normalised). */
 export const SUN_DIRECTION = new Vector3(-1, 0.25, 0.6).normalize()
 

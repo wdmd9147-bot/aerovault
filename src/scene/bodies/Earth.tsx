@@ -1,7 +1,9 @@
 import { useTexture } from '@react-three/drei'
 import { useFrame, useThree } from '@react-three/fiber'
-import { useLayoutEffect, useMemo, useRef } from 'react'
+import { Suspense, useLayoutEffect, useMemo, useRef } from 'react'
 import { SRGBColorSpace, type Mesh } from 'three'
+import { SceneErrorBoundary } from '../SceneErrorBoundary'
+import { Clouds } from './Clouds'
 import {
   EARTH_AXIAL_TILT,
   EARTH_RADIUS,
@@ -60,6 +62,13 @@ export function Earth() {
           fragmentShader={earthFragmentShader}
           uniforms={uniforms}
         />
+        {/* Child of the Earth mesh: inherits tilt + spin. Loads independently,
+            and if it fails the Earth still renders without clouds. */}
+        <SceneErrorBoundary onError={() => {}}>
+          <Suspense fallback={null}>
+            <Clouds />
+          </Suspense>
+        </SceneErrorBoundary>
       </mesh>
     </group>
   )

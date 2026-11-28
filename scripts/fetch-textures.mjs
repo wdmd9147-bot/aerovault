@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 /**
- * Downloads the NASA Earth textures used by the app and resizes them to
- * 4096×2048 (power-of-two, equirectangular) web-ready JPEGs.
+ * Downloads the NASA Earth textures used by the app. The day and night maps
+ * are resized to 4096×2048 (power-of-two, equirectangular) web-ready JPEGs;
+ * the cloud map is kept as NASA's original 2048×1024 file.
  *
  *   npm run textures            # skip files that already exist
  *   npm run textures -- --force # re-download everything
@@ -36,6 +37,17 @@ const TEXTURES = [
     url: `${NASA_ASSETS}/imagerecords/144000/144898/BlackMarble_2016_3km.jpg`,
     sourceSize: [13500, 6750],
     out: 'earth_night_4096.jpg',
+  },
+  {
+    // Original Blue Marble (2002) cloud layer. NASA's page only offers 2048×1024
+    // now (the 8192×4096 archive copy on neo.gsfc.nasa.gov is gone), so the file
+    // is kept byte-for-byte rather than upscaled.
+    name: 'The Blue Marble (2002), clouds',
+    page: 'https://science.nasa.gov/earth/earth-observatory/the-blue-marble-true-color-global-imagery-at-1km-resolution/',
+    url: 'https://assets.science.nasa.gov/content/dam/science/esd/eo/content-feature/bluemarble/images/cloud_combined_2048.jpg',
+    sourceSize: [2048, 1024],
+    out: 'earth_clouds_2048.jpg',
+    resize: false,
   },
 ]
 
@@ -78,6 +90,12 @@ for (const texture of TEXTURES) {
   }
   const sha256 = createHash('sha256').update(source).digest('hex')
   console.log(`  source ${meta.width}×${meta.height}, ${(source.length / 1e6).toFixed(1)} MB, sha256 ${sha256}`)
+
+  if (texture.resize === false) {
+    await writeFile(target, source)
+    console.log(`✓ ${texture.out} (original NASA file, unmodified)`)
+    continue
+  }
 
   const output = await sharp(source, { limitInputPixels: false })
     .resize(WIDTH, HEIGHT, { fit: 'fill', kernel: 'lanczos3' })
