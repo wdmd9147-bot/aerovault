@@ -1,0 +1,121 @@
+:root {
+  --space: #000005;
+  --text: #e8ecf4;
+  --text-muted: rgba(232, 236, 244, 0.55);
+  --accent: #7fb2ff;
+  --gutter: clamp(16px, 4vw, 48px);
+  --font: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+
+  color-scheme: dark;
+  font-family: var(--font);
+  color: var(--text);
+  background: var(--space);
+  -webkit-font-smoothing: antialiased;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  background: var(--space);
+}
+
+.app {
+  position: fixed;
+  inset: 0;
+  height: 100dvh;
+}
+
+.experience-canvas {
+  position: absolute !important;
+  inset: 0;
+  touch-action: none; /* let OrbitControls own touch gestures */
+}
+
+/* Overlay sits above the canvas but lets pointer events through. */
+.overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: calc(var(--gutter) + env(safe-area-inset-top)) calc(var(--gutter) + env(safe-area-inset-right))
+    calc(var(--gutter) + env(safe-area-inset-bottom)) calc(var(--gutter) + env(safe-area-inset-left));
+  pointer-events: none;
+}
+
+.overlay a {
+  pointer-events: auto;
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: rgba(232, 236, 244, 0.3);
+  text-underline-offset: 2px;
+}
+
+.overlay a:hover {
+  color: var(--accent);
+}
+
+.overlay__eyebrow {
+  margin: 0 0 0.4em;
+  font-size: clamp(0.7rem, 1.4vw, 0.8rem);
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.overlay__title {
+  margin: 0;
+  font-size: clamp(2rem, 6vw, 4rem);
+  font-weight: 200;
+  letter-spacing: 0.04em;
+}
+
+.overlay__loader {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 0.85rem;
+  letter-spacing: 0.1em;
+  color: var(--text-muted);
+}
+
+.overlay__error {
+  width: min(90vw, 26rem);
+  text-align: center;
+  line-height: 1.6;
+}
+
+.overlay__error code {
+  color: var(--text);
+}
+
+.overlay__footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 0.5rem 2rem;
+  font-size: clamp(0.7rem, 1.3vw, 0.8rem);
+  color: var(--text-muted);
+}
+
+.overlay__footer p {
+  margin: 0;
+}
+
+@media (max-width: 600px) {
+  .overlay__footer {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

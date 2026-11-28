@@ -1,0 +1,46 @@
+import { useProgress } from '@react-three/drei'
+
+/** HTML layer above the canvas: title, interaction hint, loader, credits. */
+type OverlayProps = { sceneError: Error | null }
+
+export function Overlay({ sceneError }: OverlayProps) {
+  const { active, progress } = useProgress()
+
+  return (
+    <div className="overlay">
+      <header className="overlay__header">
+        <p className="overlay__eyebrow">Space Mission Design Lab</p>
+        <h1 className="overlay__title">Earth</h1>
+      </header>
+
+      {sceneError && (
+        <div className="overlay__loader overlay__error" role="alert">
+          Earth imagery could not be loaded.
+          <br />
+          Run <code>npm run textures</code> to download the NASA textures.
+        </div>
+      )}
+
+      {active && !sceneError && (
+        <div className="overlay__loader" role="status" aria-live="polite">
+          Loading Earth imagery… {Math.round(progress)}%
+        </div>
+      )}
+
+      <footer className="overlay__footer">
+        <p className="overlay__hint">Drag to orbit · Scroll or pinch to zoom</p>
+        <p className="overlay__credit">
+          Earth imagery:{' '}
+          <a href="https://visibleearth.nasa.gov/images/73909" target="_blank" rel="noreferrer">
+            Blue Marble
+          </a>{' '}
+          &amp;{' '}
+          <a href="https://visibleearth.nasa.gov/images/144898" target="_blank" rel="noreferrer">
+            Black Marble
+          </a>
+          , NASA Earth Observatory
+        </p>
+      </footer>
+    </div>
+  )
+}
