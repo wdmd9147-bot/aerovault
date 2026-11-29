@@ -56,7 +56,10 @@ export function Experience({ onSceneError, active = true }: ExperienceProps) {
     <div className="experience" ref={wrapperRef}>
       <Canvas
         className="experience-canvas"
-        frameloop={active ? 'always' : 'never'}
+        // Inactive: 'demand' still draws a frame whenever the scene changes
+        // (e.g. once the Earth textures arrive), so they're uploaded to the
+        // GPU in the background and the hand-over from the hero is instant.
+        frameloop={active ? 'always' : 'demand'}
         dpr={[1, 2]}
         camera={{
           position: initialCameraPosition,
