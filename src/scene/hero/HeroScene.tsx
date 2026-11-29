@@ -1,11 +1,12 @@
-import { Environment, Lightformer, Stars } from '@react-three/drei'
+import { Stars } from '@react-three/drei'
 import { Canvas, useFrame, useThree } from '@react-three/fiber'
 import { useRef } from 'react'
 import { ACESFilmicToneMapping, Vector3, type Group } from 'three'
 import { easeCinematic } from '../../animation/cameraPath'
 import { prefersReducedMotion } from '../../animation/motion'
 import { HeroPlanet } from './HeroPlanet'
-import { Spaceplane } from './Spaceplane'
+import { Spaceplane } from '../spacecraft/Spaceplane'
+import { StudioLighting } from '../spacecraft/StudioLighting'
 
 /** Sun behind and to the right of the craft: rim-lit hull, crescent planet. */
 const SUN = new Vector3(0.9, 0.35, -0.55).normalize()
@@ -89,13 +90,7 @@ export function HeroScene({ active }: { active: boolean }) {
       <color attach="background" args={['#000005']} />
       <CinematicRig />
 
-      {/* Studio-style reflections from in-scene light panels: no HDR file. */}
-      <Environment resolution={256} frames={1}>
-        <Lightformer form="rect" intensity={3} color="#fff4e6" position={[6, 4, -4]} scale={[8, 3, 1]} />
-        <Lightformer form="rect" intensity={5} color="#9cc4ff" position={[-6, 2, -6]} scale={[10, 2, 1]} />
-        <Lightformer form="rect" intensity={1.2} color="#ffffff" position={[0, 8, 2]} rotation-x={Math.PI / 2} scale={[12, 1, 1]} />
-        <Lightformer form="rect" intensity={0.6} color="#3a5a9a" position={[0, -6, 4]} rotation-x={-Math.PI / 2} scale={[14, 6, 1]} />
-      </Environment>
+      <StudioLighting />
 
       {/* Key light from the Sun, cool rim from behind, faint fill. */}
       <directionalLight position={SUN.clone().multiplyScalar(30).toArray()} intensity={3.2} color="#fff2e0" />

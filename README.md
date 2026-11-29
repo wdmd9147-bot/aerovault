@@ -50,7 +50,7 @@ simply visible with reduced motion. The frosted panels keep text at ≥ 4.5:1
 contrast even over white cloud. The content ignores pointer input, so all 3D
 controls still work over it.
 
-**Milestone 7: homepage redesign.** The page now opens on a cinematic hero:
+**Homepage redesign:** the page now opens on a cinematic hero:
 - **SMDL-01:** an original concept spaceplane built entirely from Three.js
   geometry (`src/scene/hero/Spaceplane.tsx`): lifting-body fuselage, cranked
   delta wing, canted wingtip fins, canards, dorsal fin, glass canopy,
@@ -65,6 +65,24 @@ controls still work over it.
 - **Rendering:** the hero canvas renders only while it's on screen, and the
   Earth canvas is paused while the hero covers it. Only one 3D scene renders
   at a time, and the Earth intro plays as the hero scrolls away.
+
+**Milestone 7: spacecraft inspection** (`#/spacecraft`, from "Explore
+spacecraft" on the homepage or "Spacecraft" in the navigation).
+- **Viewer:** rotate (drag, or the rotate buttons), zoom (scroll/pinch, or the
+  zoom buttons), and reset.
+- **Components:** select one of the five (fuselage, wings, cockpit, engines,
+  tail stabilisers) by tapping the model or using the list (arrow keys work).
+  The selected part glows, and a panel explains its purpose and contribution
+  with a real-world fact. The specs are clearly labelled **simulated**: SMDL-01
+  is fictional.
+- **Exploded view:** separates the components with connector lines and labels,
+  and the camera eases out to frame them.
+- **Deep links:** each component has a URL (`#/spacecraft/engines`).
+- **Rendering:** only one page's 3D scenes are mounted at a time.
+- **Code:** the spacecraft model is shared by the hero and the viewer
+  (`src/scene/spacecraft/`). Selection and routing logic lives in
+  `src/spacecraft/inspectionState.ts`, with unit tests in `tests/`
+  (`npm test`, Node's built-in test runner, no extra dependencies).
 
 ## Getting started
 
@@ -87,6 +105,7 @@ unmodified. Behind an HTTPS proxy, Node 22 needs `NODE_USE_ENV_PROXY=1`.
 | `npm run build` | Typecheck + production build into `dist/` |
 | `npm run preview` | Serve the production build |
 | `npm run lint` | Lint with oxlint |
+| `npm test` | Unit tests for inspection state + routing (`node --test`) |
 | `npm run textures` | Fetch NASA textures into `public/textures/earth/` if missing (`-- --force` to refresh) |
 
 ## Stack
@@ -115,15 +134,22 @@ src/
     bodies/Clouds.tsx      Cloud shell (child of the Earth mesh), slow drift
     bodies/Atmosphere.tsx  Edge glow + halo shells (additive, drawn after clouds)
     bodies/Starfield.tsx   Background stars
-    hero/Spaceplane.tsx    Original procedural spaceplane (SMDL-01)
+    spacecraft/Spaceplane.tsx       SMDL-01 model, split into 5 selectable parts
+    spacecraft/InspectionScene.tsx  Inspection viewer: orbit/zoom, explode framing
+    spacecraft/StudioLighting.tsx   Shared studio reflections (hero + viewer)
     hero/HeroPlanet.tsx    Procedural background planet + atmosphere
     hero/HeroScene.tsx     Hero canvas: lighting, reflections, cinematic camera
     shaders/earthShader.ts Day/night blend across the terminator
     shaders/cloudShader.ts Cloud opacity threshold + day/night cloud lighting
     shaders/atmosphereShader.ts  Edge glow (viewing angle) + sunlit-side scaling
+  pages/HomePage.tsx       Homepage (hero + Earth experience)
+  pages/SpacecraftInspection.tsx  Spacecraft inspection page
+  spacecraft/              Part content (parts.ts) + state/routing (inspectionState.ts)
   sections/Hero.tsx        Homepage hero (headline, calls to action, 3D canvas)
   sections/EarthHome.tsx   Chapter 01: Earth — Our Home
   ui/NavBar.tsx            Fixed navigation + call to action
+  ui/useRoute.ts           Hash routing (#/spacecraft), no router dependency
+  ui/icons.tsx             Stroke icon set for controls
   ui/Overlay.tsx           Title, hints, loader, credits
   ui/useReveal.ts          Reveal-on-scroll for section blocks
   styles/global.css

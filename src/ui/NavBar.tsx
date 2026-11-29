@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 
 /** Minimal fixed navigation: wordmark, section links, one call to action. */
-export function NavBar() {
+export function NavBar({ page }: { page: 'home' | 'spacecraft' }) {
   const [scrolled, setScrolled] = useState(false)
 
   useEffect(() => {
@@ -27,6 +27,9 @@ export function NavBar() {
         <a href="#top">Overview</a>
         <a href="#earth">Earth</a>
         <a href="#our-home">Our Home</a>
+        <a href="#/spacecraft" aria-current={page === 'spacecraft' ? 'page' : undefined}>
+          Spacecraft
+        </a>
       </nav>
       <a className="button button--small" href="#earth">
         Explore

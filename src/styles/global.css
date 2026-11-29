@@ -658,20 +658,51 @@ body {
   z-index: 1;
   right: calc(var(--gutter) + env(safe-area-inset-right));
   bottom: calc(var(--gutter) * 1.6 + 40px);
-  margin: 0;
   display: flex;
   flex-direction: column;
   align-items: flex-end;
-  gap: 4px;
+  gap: 10px;
+  text-decoration: none;
+  color: var(--text);
+}
+
+.hero__spec-name {
   font-size: 0.7rem;
   letter-spacing: 0.24em;
   text-transform: uppercase;
-  color: rgba(232, 236, 244, 0.5);
+  color: rgba(232, 236, 244, 0.6);
 }
 
-.hero__spec span:first-child {
-  color: var(--text);
+.hero__spec-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 0 20px;
+  border-radius: 999px;
+  border: 1px solid rgba(127, 178, 255, 0.45);
+  background: rgba(10, 18, 36, 0.55);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  font-size: 0.78rem;
   font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.hero__spec:hover .hero__spec-cta {
+  border-color: rgba(127, 178, 255, 0.9);
+  background: rgba(20, 36, 70, 0.7);
+}
+
+.hero__spec:focus-visible {
+  outline: none;
+}
+
+.hero__spec:focus-visible .hero__spec-cta {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
 }
 
 .hero__scroll {
@@ -725,6 +756,11 @@ body {
 
 @media (max-width: 760px) {
   .hero__spec {
+    top: calc(var(--nav-height) + env(safe-area-inset-top) + 8px);
+    bottom: auto;
+  }
+
+  .hero__spec-name {
     display: none;
   }
 
@@ -734,5 +770,483 @@ body {
 
   .hero__actions .button {
     flex: 1 1 auto;
+  }
+}
+
+.nav__links a[aria-current='page'] {
+  color: var(--text);
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 8px;
+}
+
+/* ---------------------------------------------------------------------
+   Spacecraft inspection page
+   Desktop: full-screen viewer; header top-left, component list left,
+   information panel right, view toolbar bottom-centre.
+   Mobile: viewer on top, then the controls and panel in normal flow.
+   --------------------------------------------------------------------- */
+.inspect {
+  --surface: rgba(6, 10, 22, 0.78);
+  --surface-border: rgba(255, 255, 255, 0.09);
+  --text-secondary: rgba(232, 236, 244, 0.82);
+  --panel-accent: #c2dbff;
+  --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
+  position: relative;
+  min-height: 100svh;
+  display: grid;
+  grid-template-columns: minmax(16rem, 22rem) 1fr minmax(20rem, 26rem);
+  grid-template-rows: auto 1fr auto;
+  grid-template-areas:
+    'header . panel'
+    'parts  . panel'
+    'toolbar toolbar toolbar';
+  gap: 20px;
+  padding: calc(var(--nav-height) + env(safe-area-inset-top) + 12px) calc(var(--gutter) + env(safe-area-inset-right))
+    calc(var(--gutter) + env(safe-area-inset-bottom)) calc(var(--gutter) + env(safe-area-inset-left));
+  background: radial-gradient(ellipse at 50% 45%, #0b1426 0%, #03050b 70%);
+}
+
+/* The viewer fills the page behind the interface (desktop). The grid's
+   empty middle column leaves the spacecraft clear of the panels. */
+.inspect__viewer {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+}
+
+.inspect__canvas {
+  position: absolute !important;
+  inset: 0;
+  touch-action: none;
+}
+
+.inspect__header,
+.inspect__parts,
+.inspect__panel,
+.inspect__toolbar {
+  position: relative;
+  z-index: 1;
+}
+
+.inspect__header {
+  grid-area: header;
+}
+
+.inspect__back {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  margin-bottom: 18px;
+  color: var(--text-secondary);
+  text-decoration: none;
+  font-size: 0.82rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.inspect__back:hover {
+  color: var(--text);
+}
+
+.inspect__back:focus-visible,
+.part-chip:focus-visible,
+.icon-button:focus-visible,
+.toolbar-toggle:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.inspect__title:focus {
+  outline: none;
+}
+
+.inspect__eyebrow {
+  margin: 0 0 10px;
+  font-size: 0.74rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.inspect__title {
+  margin: 0;
+  font-size: clamp(2.2rem, 4.2vw, 3.6rem);
+  font-weight: 800;
+  line-height: 0.95;
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+}
+
+.inspect__lead {
+  margin: 14px 0 0;
+  max-width: 22rem;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--text-secondary);
+}
+
+/* Component list: vertical on desktop, wrapping chips on mobile. */
+.inspect__parts {
+  grid-area: parts;
+  align-self: start;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-width: 18rem;
+}
+
+.part-chip {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 48px;
+  padding: 0 18px;
+  border-radius: 12px;
+  border: 1px solid var(--surface-border);
+  background: rgba(6, 10, 22, 0.6);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  color: var(--text);
+  font: inherit;
+  font-size: 0.95rem;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.2s var(--ease-out);
+}
+
+.part-chip:hover {
+  border-color: rgba(127, 178, 255, 0.5);
+}
+
+.part-chip:active {
+  transform: scale(0.98);
+}
+
+.part-chip[aria-pressed='true'] {
+  border-color: var(--accent);
+  background: rgba(40, 80, 160, 0.35);
+}
+
+.part-chip__index {
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  color: var(--panel-accent);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Information panel. */
+.inspect__panel {
+  grid-area: panel;
+  align-self: start;
+}
+
+.info-panel {
+  padding: 26px 26px 22px;
+  border-radius: 18px;
+  border: 1px solid var(--surface-border);
+  background: var(--surface);
+  -webkit-backdrop-filter: blur(16px) saturate(120%);
+  backdrop-filter: blur(16px) saturate(120%);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.4);
+  max-height: calc(100svh - var(--nav-height) - 140px);
+  overflow-y: auto;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .info-panel {
+    animation: panel-in 0.32s var(--ease-out) both;
+  }
+
+  @keyframes panel-in {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: none; }
+  }
+}
+
+.info-panel p {
+  margin: 0 0 14px;
+  line-height: 1.6;
+  color: var(--text-secondary);
+}
+
+.info-panel__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+.info-panel__role {
+  margin: 0 0 6px !important;
+  font-size: 0.72rem;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--panel-accent) !important;
+}
+
+.info-panel__title {
+  margin: 0;
+  font-size: clamp(1.6rem, 2.4vw, 2rem);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.info-panel--empty .info-panel__title {
+  margin-bottom: 10px;
+}
+
+.info-panel__label {
+  margin: 0 0 6px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--panel-accent);
+}
+
+.info-panel__fact {
+  margin: 4px 0 18px;
+  padding: 14px 16px;
+  border-left: 2px solid var(--accent);
+  border-radius: 0 10px 10px 0;
+  background: rgba(127, 178, 255, 0.07);
+}
+
+.info-panel__fact p {
+  margin: 0;
+}
+
+.spec-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+
+.spec-table caption {
+  caption-side: top;
+  text-align: left;
+  padding-bottom: 10px;
+  font-size: 0.82rem;
+  line-height: 1.5;
+  color: var(--text-secondary);
+}
+
+.sim-badge {
+  display: inline-block;
+  margin-right: 8px;
+  padding: 2px 8px;
+  border-radius: 6px;
+  border: 1px solid rgba(255, 196, 92, 0.6);
+  color: #ffd38a;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.spec-table th,
+.spec-table td {
+  padding: 10px 0;
+  border-top: 1px solid var(--surface-border);
+  font-size: 0.95rem;
+}
+
+.spec-table th {
+  text-align: left;
+  font-weight: 400;
+  color: var(--text-secondary);
+}
+
+.spec-table td {
+  text-align: right;
+  font-weight: 600;
+}
+
+/* View toolbar. */
+.inspect__toolbar {
+  grid-area: toolbar;
+  justify-self: center;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px;
+  border-radius: 999px;
+  border: 1px solid var(--surface-border);
+  background: var(--surface);
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+}
+
+.inspect__toolbar-divider {
+  width: 1px;
+  height: 24px;
+  margin: 0 6px;
+  background: var(--surface-border);
+}
+
+.icon-button,
+.toolbar-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-width: 44px;
+  min-height: 44px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.15s var(--ease-out);
+}
+
+.icon-button:hover,
+.toolbar-toggle:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.icon-button:active,
+.toolbar-toggle:active {
+  transform: scale(0.95);
+}
+
+.toolbar-toggle {
+  padding: 0 18px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.toolbar-toggle[aria-pressed='true'] {
+  background: #f2f5fa;
+  color: #05070d;
+}
+
+/* 3D labels (exploded view / selection): DOM elements positioned each
+   frame by the scene (see ExplodedLabel). */
+.part-labels {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.part-label-anchor {
+  position: absolute;
+  top: 0;
+  left: 0;
+  will-change: transform;
+}
+
+.part-label {
+  display: inline-block;
+  translate: -50% 0;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(127, 178, 255, 0.5);
+  background: rgba(6, 10, 22, 0.82);
+  color: var(--text);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transform: translateY(-120%);
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+.part-label--visible {
+  opacity: 1;
+}
+
+.part-label--selected {
+  border-color: var(--accent);
+  background: rgba(40, 80, 160, 0.85);
+}
+
+/* Tablet / phone: stacked layout. */
+@media (max-width: 960px) {
+  .inspect {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding-top: calc(var(--nav-height) + env(safe-area-inset-top));
+    background: #03050b;
+  }
+
+  .inspect__viewer {
+    position: relative;
+    order: 2;
+    inset: auto;
+    height: 52svh;
+    min-height: 300px;
+    margin: 0 calc(-1 * (var(--gutter) + env(safe-area-inset-right))) 0
+      calc(-1 * (var(--gutter) + env(safe-area-inset-left)));
+  }
+
+  .inspect__header {
+    order: 1;
+  }
+
+  .inspect__back {
+    margin-bottom: 8px;
+  }
+
+  .inspect__toolbar {
+    order: 3;
+    margin-top: -8px;
+  }
+
+  .inspect__parts {
+    order: 4;
+    flex-direction: row;
+    flex-wrap: wrap;
+    max-width: none;
+  }
+
+  .part-chip {
+    min-height: 44px;
+    padding: 0 14px;
+    font-size: 0.9rem;
+  }
+
+  .inspect__panel {
+    order: 5;
+  }
+
+  .info-panel {
+    max-height: none;
+    overflow: visible;
+  }
+}
+
+@media (max-width: 420px) {
+  /* Icon-only on small phones; the label stays as the accessible name. */
+  .toolbar-toggle span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+
+  .toolbar-toggle {
+    padding: 0;
+    width: 44px;
+  }
+}
+
+/* Keyboard tips are irrelevant on touch-only devices. */
+@media (hover: none) and (pointer: coarse) {
+  .keyboard-tip {
+    display: none;
   }
 }

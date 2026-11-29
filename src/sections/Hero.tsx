@@ -50,10 +50,16 @@ export function Hero({ onCoverChange }: HeroProps) {
           </a>
         </div>
       </div>
-      <p className="hero__spec" aria-hidden="true">
-        <span>SMDL-01</span>
-        <span>Concept spaceplane</span>
-      </p>
+      <a className="hero__spec" href="#/spacecraft">
+        <span className="hero__spec-name">SMDL-01 · Concept spaceplane</span>
+        <span className="hero__spec-cta">
+          Explore spacecraft
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">
+            <path d="M5 12h14" />
+            <path d="m12 5 7 7-7 7" />
+          </svg>
+        </span>
+      </a>
       <a className="hero__scroll" href="#earth">
         <span>Scroll</span>
         <span className="hero__scroll-line" aria-hidden="true" />
