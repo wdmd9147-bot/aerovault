@@ -113,6 +113,22 @@ body,
   margin: 0;
 }
 
+/* Interaction hint fades in after the camera intro. */
+.overlay__hint {
+  opacity: 0;
+  transition: opacity 1.2s ease;
+}
+
+.overlay__hint--visible {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .overlay__hint {
+    transition: none;
+  }
+}
+
 @media (max-width: 600px) {
   .overlay__footer {
     flex-direction: column;

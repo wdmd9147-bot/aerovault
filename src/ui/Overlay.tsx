@@ -1,10 +1,15 @@
 import { useProgress } from '@react-three/drei'
+import { useSyncExternalStore } from 'react'
+import { getCameraPhase, subscribeCameraPhase } from '../animation/cameraProgress'
 
 /** HTML layer above the canvas: title, interaction hint, loader, credits. */
 type OverlayProps = { sceneError: Error | null }
 
 export function Overlay({ sceneError }: OverlayProps) {
   const { active, progress } = useProgress()
+  const cameraPhase = useSyncExternalStore(subscribeCameraPhase, getCameraPhase)
+  // Appears once the intro has finished, or as soon as the user takes over.
+  const showHint = cameraPhase === 'done' || cameraPhase === 'user'
 
   return (
     <div className="overlay">
@@ -28,7 +33,10 @@ export function Overlay({ sceneError }: OverlayProps) {
       )}
 
       <footer className="overlay__footer">
-        <p className="overlay__hint">Drag to orbit · Scroll or pinch to zoom</p>
+        {/* Kept in the layout (opacity only) so the footer never shifts. */}
+        <p className={`overlay__hint${showHint ? ' overlay__hint--visible' : ''}`}>
+          Drag to orbit · Scroll or pinch to zoom
+        </p>
         <p className="overlay__credit">
           Earth imagery:{' '}
           <a

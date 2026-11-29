@@ -5,11 +5,15 @@ import { ACESFilmicToneMapping } from 'three'
 import { Atmosphere } from './bodies/Atmosphere'
 import { Earth } from './bodies/Earth'
 import { Starfield } from './bodies/Starfield'
+import { cameraPositionAt } from '../animation/cameraPath'
+import { CameraRig } from './CameraRig'
 import { ResponsiveCamera } from './ResponsiveCamera'
 import { SceneErrorBoundary } from './SceneErrorBoundary'
 import { CAMERA, SUN_DIRECTION, SUN_DISTANCE } from './constants'
 
 const SPACE_COLOR = '#000005'
+/** The camera starts on the intro's opening (wide) shot. */
+const initialCameraPosition = cameraPositionAt(0)
 const sunPosition = SUN_DIRECTION.clone().multiplyScalar(SUN_DISTANCE)
 
 type ExperienceProps = { onSceneError: (error: Error) => void }
@@ -20,7 +24,7 @@ export function Experience({ onSceneError }: ExperienceProps) {
       className="experience-canvas"
       dpr={[1, 2]}
       camera={{
-        position: CAMERA.initialPosition,
+        position: initialCameraPosition,
         fov: CAMERA.fov,
         near: CAMERA.near,
         far: CAMERA.far,
@@ -42,6 +46,7 @@ export function Experience({ onSceneError }: ExperienceProps) {
         <Suspense fallback={null}>
           <Earth />
           <Atmosphere />
+          <CameraRig />
         </Suspense>
       </SceneErrorBoundary>
 

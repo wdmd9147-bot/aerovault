@@ -40,8 +40,27 @@ export const SUN_DIRECTION = new Vector3(-1, 0.25, 0.6).normalize()
 /** Distance at which the visible directional light is placed. */
 export const SUN_DISTANCE = 50
 
+/** Earth-centred camera pose: angles in radians, azimuth measured from +z. */
+export type CameraShot = { distance: number; azimuth: number; elevation: number }
+
+const deg = (d: number) => (d * Math.PI) / 180
+
+export const CAMERA_SHOTS = {
+  /** Opening shot: Earth small against deep space, more of the day side. */
+  wide: { distance: 7, azimuth: deg(-25), elevation: deg(14) } as CameraShot,
+  /** Resting shot: exactly the original framing, camera at (0, 0.5, 3.8). */
+  hero: {
+    distance: Math.hypot(0.5, 3.8),
+    azimuth: 0,
+    elevation: Math.atan2(0.5, 3.8),
+  } as CameraShot,
+  /** Pause after the first rendered frame so texture upload can't stutter. */
+  holdSeconds: 0.5,
+  /** Length of the approach from the wide shot to the hero shot. */
+  durationSeconds: 6,
+}
+
 export const CAMERA = {
-  initialPosition: [0, 0.5, 3.8] as [number, number, number],
   /** Vertical field of view used on landscape screens. */
   fov: 40,
   near: 0.05,

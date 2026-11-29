@@ -15,6 +15,15 @@ planet plus a soft halo against space. It is strongest at the edge, brighter
 on the sunlit side and almost absent on the night side. It's procedural
 (shader only), so it adds no imagery and needs no extra credit.
 
+**Milestone 4:** a cinematic camera intro. The page opens on a wide shot of
+Earth and swings in on a slow arc to the resting view over about 6 seconds,
+then the "Drag to orbit" hint fades in. It plays once per page load. Any drag,
+scroll or pinch ends it immediately, and the camera stays under user control
+from then on. With reduced motion, the page opens directly on the resting view.
+The path is a pure function of one progress value
+(`src/animation/cameraProgress.ts`), so a later GSAP ScrollTrigger can drive
+the same value. GSAP isn't installed yet.
+
 ## Getting started
 
 Requires Node 20.19+ (developed on Node 22).
@@ -49,11 +58,15 @@ public/textures/earth/     NASA textures + CREDITS.md
 scripts/fetch-textures.mjs Downloads and resizes the textures
 src/
   main.tsx, App.tsx        Entry point and page layout
+  animation/
+    cameraPath.ts          Shots + easing: progress (0-1) → camera position
+    cameraProgress.ts      Shared progress value + intro phase (waiting/intro/done/user)
   scene/
     Experience.tsx         Canvas, camera, lights, controls
+    CameraRig.tsx          Plays the intro once, hands the camera to the user
     ResponsiveCamera.tsx   Keeps the planet in frame on portrait screens
     SceneErrorBoundary.tsx Keeps the page alive if a 3D asset fails
-    constants.ts           Scale, axial tilt, rotation/drift speeds, sun direction
+    constants.ts           Scale, tilt, speeds, sun direction, camera shots
     bodies/Earth.tsx       Earth mesh, textures, rotation
     bodies/Clouds.tsx      Cloud shell (child of the Earth mesh), slow drift
     bodies/Atmosphere.tsx  Edge glow + halo shells (additive, drawn after clouds)
@@ -65,7 +78,7 @@ src/
   styles/global.css
 ```
 
-Planned folders (`sections/`, `animation/`, `sim/`, `state/`) get added
+Planned folders (`sections/`, `sim/`, `state/`) get added
 when their milestone starts.
 
 ## Imagery credits
