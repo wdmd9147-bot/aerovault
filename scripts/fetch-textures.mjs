@@ -49,6 +49,16 @@ const TEXTURES = [
     out: 'earth_clouds_2048.jpg',
     resize: false,
   },
+  {
+    // NASA CGI Moon Kit (LRO colour map), used for the distant Moon in the
+    // Earth scene's background. Kept as NASA's original 2048×1024 file.
+    name: 'CGI Moon Kit, LRO colour map (2k)',
+    page: 'https://svs.gsfc.nasa.gov/4720/',
+    url: 'https://svs.gsfc.nasa.gov/vis/a000000/a004700/a004720/lroc_color_2k.jpg',
+    sourceSize: [2048, 1024],
+    out: '../moon/moon_lroc_2k.jpg',
+    resize: false,
+  },
 ]
 
 const WIDTH = 4096
@@ -67,6 +77,7 @@ await mkdir(outDir, { recursive: true })
 
 for (const texture of TEXTURES) {
   const target = join(outDir, texture.out)
+  await mkdir(dirname(target), { recursive: true })
   if (!force && (await exists(target))) {
     console.log(`✓ ${texture.out} already exists (use --force to refresh)`)
     continue

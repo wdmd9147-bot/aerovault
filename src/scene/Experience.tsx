@@ -4,7 +4,7 @@ import { Suspense, useEffect, useMemo, useRef } from 'react'
 import { ACESFilmicToneMapping, PerspectiveCamera } from 'three'
 import { Atmosphere } from './bodies/Atmosphere'
 import { Earth } from './bodies/Earth'
-import { Starfield } from './bodies/Starfield'
+import { DeepSpace } from './bodies/DeepSpace'
 import { scrollShotAt, shotToPosition } from '../animation/cameraPath'
 import { prefersReducedMotion } from '../animation/motion'
 import { CameraRig } from './CameraRig'
@@ -79,7 +79,8 @@ export function Experience({ onSceneError, active = true }: ExperienceProps) {
         <directionalLight position={sunPosition} intensity={2.5} color="#fff8f0" />
         <ambientLight intensity={0.02} />
 
-        <Starfield />
+        {/* Layered stars, nebula backdrop and a distant Moon. */}
+        <DeepSpace />
         <SceneErrorBoundary onError={onSceneError}>
           <Suspense fallback={null}>
             <Earth />

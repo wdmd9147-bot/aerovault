@@ -1,6 +1,6 @@
 # Earth texture credits
 
-The three textures in this folder are NASA imagery, fetched by
+The textures in this folder (and the Moon map in `../moon/`) are NASA imagery, fetched by
 `npm run textures` (`scripts/fetch-textures.mjs`). The day and night maps are
 resized to 4096×2048 (equirectangular JPEG) and otherwise unmodified; the
 cloud map is NASA's original file, byte for byte.
@@ -52,6 +52,20 @@ cloud map is NASA's original file, byte for byte.
   higher-resolution file could not be verified from an official NASA source
   and is not used.
 
+## `../moon/moon_lroc_2k.jpg`: the Moon (background of the Earth scene)
+
+- **Dataset:** CGI Moon Kit, colour map built from Lunar Reconnaissance
+  Orbiter Camera (LROC) imagery. Used for the small, distant Moon in the
+  Earth scene's deep-space background.
+- **Page:** https://svs.gsfc.nasa.gov/4720/
+- **File:** https://svs.gsfc.nasa.gov/vis/a000000/a004700/a004720/lroc_color_2k.jpg
+  (2048×1024 JPEG, unmodified, SHA-256 `f7130a1822681fa7512d7dcfd40db8c10b9ba4f06777910348698260ed7a2170`)
+- **Credit requested by NASA:** *"Please give credit for this item to: NASA's
+  Scientific Visualization Studio."* Visualizer: Ernie Wright.
+
+The stars and nebula behind Earth are procedural (generated in shaders). They
+use no imagery and need no credit.
+
 ## Usage terms
 
 From [NASA's guidelines for using images and media](https://www.nasa.gov/nasa-brand-center/images-and-media/)
@@ -69,7 +83,7 @@ From [NASA's guidelines for using images and media](https://www.nasa.gov/nasa-br
   which are protected and not in the public domain. It is not affiliated with
   or endorsed by NASA.
 - Third-party copyrighted material on NASA sites is marked as such. None of
-  these three datasets carries such a notice.
+  these datasets carries such a notice.
 
 Note: NASA has retired Visible Earth (`visibleearth.nasa.gov`,
 `eoimages.gsfc.nasa.gov`). Its pages now redirect to NASA Science's Earth

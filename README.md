@@ -84,6 +84,21 @@ spacecraft" on the homepage or "Spacecraft" in the navigation).
   `src/spacecraft/inspectionState.ts`, with unit tests in `tests/`
   (`npm test`, Node's built-in test runner, no extra dependencies).
 
+**Deep-space environment** (Earth experience background, `src/scene/bodies/DeepSpace.tsx`):
+- **Stars:** three layers at different distances (far, mid, near), so they
+  shift at different rates as the camera moves (parallax). The far layer
+  clusters along a faint galactic band. Stars vary in size, brightness and
+  colour temperature. Small screens get about 40% of the stars.
+- **Nebula:** dim blue, violet and cyan formations with a galactic glow,
+  computed **once** on the GPU into a texture, so each frame draws one
+  textured sphere.
+- **Moon:** a small, distant Moon (NASA LRO colour map) lit by the same Sun
+  as Earth. It's in the opening wide shot and slides out of frame as the
+  camera moves in.
+- **Motion:** only a subtle twinkle on the mid layer, switched off with
+  reduced motion. Earth, clouds, atmosphere, camera path and scrolling are
+  unchanged.
+
 ## Getting started
 
 Requires Node 20.19+ (developed on Node 22).
@@ -133,7 +148,7 @@ src/
     bodies/Earth.tsx       Earth mesh, textures, rotation
     bodies/Clouds.tsx      Cloud shell (child of the Earth mesh), slow drift
     bodies/Atmosphere.tsx  Edge glow + halo shells (additive, drawn after clouds)
-    bodies/Starfield.tsx   Background stars
+    bodies/DeepSpace.tsx   Layered stars, baked nebula, distant Moon
     spacecraft/Spaceplane.tsx       SMDL-01 model, split into 5 selectable parts
     spacecraft/InspectionScene.tsx  Inspection viewer: orbit/zoom, explode framing
     spacecraft/StudioLighting.tsx   Shared studio reflections (hero + viewer)
@@ -164,6 +179,8 @@ when their milestone starts.
   bathymetry), credit **NASA Earth Observatory**.
 - **Night:** Black Marble 2016 colour map, credit **NASA's Goddard Space
   Flight Center**.
+- **Moon:** CGI Moon Kit (LRO colour map), credit **NASA's Scientific
+  Visualization Studio**.
 - **Clouds:** The Blue Marble (2002) cloud layer (Terra MODIS), credit
   **NASA Goddard Space Flight Center**. Image by Reto Stöckli (land surface,
   shallow water, clouds). Enhancements by Robert Simmon. Data and technical
