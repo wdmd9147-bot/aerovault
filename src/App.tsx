@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { createScrollCamera } from './animation/scrollCamera'
 import { Experience } from './scene/Experience'
+import { EarthHome } from './sections/EarthHome'
 import { Overlay } from './ui/Overlay'
 
 export default function App() {
@@ -18,9 +19,12 @@ export default function App() {
     <main className="app">
       <Experience onSceneError={setSceneError} />
       <Overlay sceneError={sceneError} />
-      {/* Empty scroll distance for the camera path; the scene and overlay
-          stay fixed in the viewport above it. */}
-      <div className="scroll-track" ref={scrollTrackRef} aria-hidden="true" />
+      {/* Scroll distance for the camera path (top → bottom of this track),
+          holding the educational content. The scene and overlay stay fixed
+          in the viewport. */}
+      <div className="scroll-track" ref={scrollTrackRef}>
+        <EarthHome />
+      </div>
     </main>
   )
 }

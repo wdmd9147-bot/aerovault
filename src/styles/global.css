@@ -41,10 +41,246 @@ body {
   touch-action: pan-y !important;
 }
 
-/* 300 small-viewport heights → 200 of scroll distance for the camera path
-   (svh, so the mobile address bar showing/hiding doesn't change it). */
+/* At least 300 small-viewport heights → 200 of scroll distance for the
+   camera path (svh, so the mobile address bar showing/hiding doesn't change
+   it). It holds the educational content and grows if that is taller. */
 .scroll-track {
-  height: 300svh;
+  min-height: 300svh;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ---------------------------------------------------------------------
+   Educational sections ("story"): scroll over the fixed 3D scene.
+   - Above the canvas, below the fixed overlay, so cards fade into the
+     overlay's top/bottom scrims as they pass.
+   - pointer-events: none, so drag / pinch / Ctrl+wheel / swipe still reach
+     the 3D controls everywhere, exactly as before.
+   --------------------------------------------------------------------- */
+.story {
+  --panel-text-muted: rgba(232, 236, 244, 0.85);
+  /* Paler shade of --accent for small text on panels: keeps 4.5:1 contrast
+     even when the panel sits over bright cloud. */
+  --panel-accent: #c2dbff;
+  position: relative;
+  z-index: 0;
+  pointer-events: none;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 38svh;
+  /* First viewport stays a clean wide shot of Earth. */
+  padding: 88svh calc(var(--gutter) + env(safe-area-inset-right)) 30svh
+    calc(var(--gutter) + env(safe-area-inset-left));
+}
+
+/* Desktop: a column on the right, over the night side, leaving the sunlit
+   half of the planet in view. */
+@media (min-width: 900px) {
+  .story {
+    align-items: flex-end;
+  }
+}
+
+.story__block {
+  width: 100%;
+  max-width: 34rem;
+}
+
+/* Dark frosted glass: blur averages the bright clouds behind the text, and
+   the background alone keeps ≥ 4.5:1 contrast even over pure white. */
+.story__panel {
+  background: rgba(4, 8, 20, 0.7);
+  -webkit-backdrop-filter: blur(14px) saturate(120%);
+  backdrop-filter: blur(14px) saturate(120%);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 18px;
+  padding: clamp(20px, 3vw, 32px);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .story__panel {
+    background: rgba(4, 8, 20, 0.86);
+  }
+}
+
+.story__eyebrow {
+  margin: 0 0 0.75em;
+  font-size: clamp(0.7rem, 1.2vw, 0.78rem);
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--panel-accent);
+}
+
+.story__title {
+  margin: 0;
+  font-size: clamp(2rem, 4.6vw, 3.25rem);
+  font-weight: 200;
+  letter-spacing: 0.02em;
+  line-height: 1.1;
+}
+
+.story__lead {
+  margin: 1em 0 0;
+  font-size: clamp(1rem, 1.5vw, 1.15rem);
+  line-height: 1.6;
+  color: var(--panel-text-muted);
+}
+
+.story__facts {
+  margin: 0;
+  max-width: 52rem;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(12px, 1.5vw, 18px);
+}
+
+.story__fact-label {
+  font-size: 0.72rem;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--panel-accent);
+}
+
+.story__fact-value {
+  margin: 0.35em 0 0.2em;
+  font-size: clamp(1.8rem, 2.6vw, 2.25rem);
+  font-weight: 200;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.story__fact-unit {
+  font-size: 0.55em;
+  font-weight: 300;
+  letter-spacing: 0.02em;
+}
+
+.story__fact-approx {
+  margin-right: 0.15em;
+  color: var(--panel-text-muted);
+}
+
+.story__fact-detail {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: var(--panel-text-muted);
+}
+
+.story__subtitle {
+  margin: 0 0 0.6em;
+  font-size: clamp(1.3rem, 2.4vw, 1.7rem);
+  font-weight: 300;
+}
+
+.story__atmosphere p {
+  margin: 0;
+  line-height: 1.6;
+  color: var(--panel-text-muted);
+}
+
+.story__list {
+  margin: 1.1em 0 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 0.7em;
+  line-height: 1.55;
+}
+
+.story__list li {
+  position: relative;
+  padding-left: 1.4em;
+}
+
+/* Small atmosphere-blue marker in place of a bullet. */
+.story__list li::before {
+  content: '';
+  position: absolute;
+  left: 0.2em;
+  top: 0.62em;
+  width: 0.45em;
+  height: 0.45em;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 10px rgba(127, 178, 255, 0.7);
+}
+
+/* Three fact cards side by side only where they have room. */
+@media (min-width: 900px) {
+  .story__facts {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* Narrow screens: compact fact rows (label + value on one line, detail
+   below) so the stacked cards cover as little of the Earth as possible. */
+@media (max-width: 899px) {
+  .story__facts {
+    gap: 10px;
+  }
+
+  .story__fact {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: baseline;
+    column-gap: 16px;
+    padding: 14px 18px;
+  }
+
+  .story__fact-value {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    align-self: center;
+    margin: 0;
+    font-size: 1.75rem;
+  }
+
+  .story__fact-label,
+  .story__fact-detail {
+    grid-column: 1;
+  }
+
+  .story__fact-detail {
+    font-size: 0.82rem;
+    margin-top: 0.2em;
+  }
+}
+
+/* Progressive reveal (see useReveal). Only with no reduced-motion
+   preference; otherwise content is simply visible. */
+/* Never use a reveal block as the browser's scroll anchor: its temporary
+   offset would make reload scroll restoration land 28px off. */
+[data-reveal] {
+  overflow-anchor: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-reveal] {
+    opacity: 0;
+    transform: translateY(28px);
+    transition:
+      opacity 0.9s ease var(--reveal-delay, 0ms),
+      transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) var(--reveal-delay, 0ms);
+  }
+
+  [data-reveal][data-revealed] {
+    opacity: 1;
+    transform: none;
+  }
 }
 
 /* Overlay sits above the canvas but lets pointer events through. */

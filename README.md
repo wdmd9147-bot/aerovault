@@ -41,6 +41,15 @@ and zoom.
 - **GSAP:** ScrollTrigger (`gsap` 3.15, standard no-charge licence) is used
   only in `src/animation/scrollCamera.ts`.
 
+**Milestone 6:** the first educational section, "Earth — Our Home"
+(`src/sections/EarthHome.tsx`). It scrolls over the 3D Earth and shows Earth's
+position from the Sun, its diameter and water coverage, and why the
+atmosphere matters. Blocks fade in as they reach the viewport
+(`src/ui/useReveal.ts`, IntersectionObserver, no new dependencies) and are
+simply visible with reduced motion. The frosted panels keep text at ≥ 4.5:1
+contrast even over white cloud. The content ignores pointer input, so all 3D
+controls still work over it.
+
 ## Getting started
 
 Requires Node 20.19+ (developed on Node 22).
@@ -93,11 +102,13 @@ src/
     shaders/earthShader.ts Day/night blend across the terminator
     shaders/cloudShader.ts Cloud opacity threshold + day/night cloud lighting
     shaders/atmosphereShader.ts  Edge glow (viewing angle) + sunlit-side scaling
+  sections/EarthHome.tsx   Chapter 01: Earth — Our Home
   ui/Overlay.tsx           Title, hints, loader, credits
+  ui/useReveal.ts          Reveal-on-scroll for section blocks
   styles/global.css
 ```
 
-Planned folders (`sections/`, `sim/`, `state/`) get added
+Planned folders (`sim/`, `state/`) get added
 when their milestone starts.
 
 ## Imagery credits
