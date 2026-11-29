@@ -46,18 +46,35 @@ export type CameraShot = { distance: number; azimuth: number; elevation: number 
 const deg = (d: number) => (d * Math.PI) / 180
 
 export const CAMERA_SHOTS = {
-  /** Opening shot: Earth small against deep space, more of the day side. */
+  /**
+   * Intro reveal start: a higher, swung-round view that settles into the
+   * wide shot. Kept within CAMERA.maxDistance so a user who grabs the
+   * controls mid-reveal stays inside the zoom limits.
+   */
+  reveal: { distance: 8, azimuth: deg(-55), elevation: deg(26) } as CameraShot,
+  /** Scroll 0 (top of page): Earth small against deep space. */
   wide: { distance: 7, azimuth: deg(-25), elevation: deg(14) } as CameraShot,
-  /** Resting shot: exactly the original framing, camera at (0, 0.5, 3.8). */
+  /** Mid-scroll: exactly the original framing, camera at (0, 0.5, 3.8). */
   hero: {
     distance: Math.hypot(0.5, 3.8),
     azimuth: 0,
     elevation: Math.atan2(0.5, 3.8),
   } as CameraShot,
+  /**
+   * Scroll 1 (bottom): close orbital view, swung towards the terminator so
+   * the limb glow, day/night line and city lights share the frame.
+   */
+  orbit: { distance: 2.2, azimuth: deg(30), elevation: deg(18) } as CameraShot,
+  /** Scroll progress at which the camera passes through the hero shot. */
+  heroAt: 0.45,
   /** Pause after the first rendered frame so texture upload can't stutter. */
   holdSeconds: 0.5,
-  /** Length of the approach from the wide shot to the hero shot. */
-  durationSeconds: 6,
+  /** Length of the intro reveal into the wide shot. */
+  revealSeconds: 3.5,
+  /** Time constant of scroll smoothing (≈ how far the camera lags the page). */
+  scrollSmoothingSeconds: 0.35,
+  /** Elevation is kept within ±this, so the camera never flips at a pole. */
+  maxElevation: deg(80),
 }
 
 export const CAMERA = {

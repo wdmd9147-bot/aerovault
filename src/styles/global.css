@@ -20,36 +20,69 @@
 }
 
 html,
-body,
-#root {
+body {
   margin: 0;
-  height: 100%;
-  overflow: hidden;
   background: var(--space);
 }
 
-.app {
+/* Scene and overlay are fixed to the viewport; the document scrolls
+   underneath them and that scroll position drives the camera. */
+.experience {
   position: fixed;
   inset: 0;
-  height: 100dvh;
 }
 
 .experience-canvas {
   position: absolute !important;
   inset: 0;
-  touch-action: none; /* let OrbitControls own touch gestures */
+  /* Vertical swipes scroll the page (camera path); horizontal swipes and
+     pinches reach OrbitControls. !important beats the inline
+     `touch-action: none` that OrbitControls sets when it connects. */
+  touch-action: pan-y !important;
+}
+
+/* 300 small-viewport heights → 200 of scroll distance for the camera path
+   (svh, so the mobile address bar showing/hiding doesn't change it). */
+.scroll-track {
+  height: 300svh;
 }
 
 /* Overlay sits above the canvas but lets pointer events through. */
 .overlay {
-  position: absolute;
+  position: fixed;
   inset: 0;
+  z-index: 1;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   padding: calc(var(--gutter) + env(safe-area-inset-top)) calc(var(--gutter) + env(safe-area-inset-right))
     calc(var(--gutter) + env(safe-area-inset-bottom)) calc(var(--gutter) + env(safe-area-inset-left));
   pointer-events: none;
+}
+
+/* Soft scrims behind the header and footer text, so the title, hint and
+   NASA credits stay readable when the close orbital view fills the screen.
+   Over empty space they are invisible (they fade to the background colour). */
+.overlay::before,
+.overlay::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.overlay::before {
+  top: 0;
+  height: clamp(140px, 26vh, 260px);
+  background: linear-gradient(to bottom, rgba(0, 0, 5, 0.7), rgba(0, 0, 5, 0));
+}
+
+.overlay::after {
+  bottom: 0;
+  height: clamp(120px, 22vh, 220px);
+  background: linear-gradient(to top, rgba(0, 0, 5, 0.75), rgba(0, 0, 5, 0));
 }
 
 .overlay a {
@@ -121,6 +154,21 @@ body,
 
 .overlay__hint--visible {
   opacity: 1;
+}
+
+/* Show the hint for the input the device actually has. */
+.overlay__hint-touch {
+  display: none;
+}
+
+@media (hover: none) and (pointer: coarse) {
+  .overlay__hint-pointer {
+    display: none;
+  }
+
+  .overlay__hint-touch {
+    display: inline;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

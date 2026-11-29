@@ -1,22 +1,22 @@
 /**
- * Shared camera-intro state, deliberately framework-free.
+ * Shared camera state, deliberately framework-free.
  *
- * `cameraProgress.value` (0 → 1) is the single number the camera rig reads
- * to know where it should be along the cinematic path. Today the intro
- * timer drives it; a future GSAP ScrollTrigger can tween the same plain
- * object (`gsap.to(cameraProgress, { value: 1, scrollTrigger: … })`)
- * without changes to the rig.
+ * `cameraProgress.scroll` (0 → 1) is the raw scroll position of the camera
+ * track, written by ScrollTrigger (see scrollCamera.ts). The camera rig
+ * smooths it and turns it into a pose; nothing else writes it.
  *
- * The phase moves one way only, once per page load:
+ * Intro phase moves one way only, once per page load:
  *   waiting → intro → done
  *   waiting | intro → user   (the user touched the controls; final)
- * Once `done` or `user`, the camera belongs to the user for the rest of the
- * page load: nothing drives it again.
  */
 
 export type CameraPhase = 'waiting' | 'intro' | 'done' | 'user'
 
-export const cameraProgress = { value: 0 }
+export const cameraProgress = { scroll: 0 }
+
+export function setScrollProgress(value: number) {
+  cameraProgress.scroll = Math.min(Math.max(value, 0), 1)
+}
 
 let phase: CameraPhase = 'waiting'
 const listeners = new Set<() => void>()
@@ -25,8 +25,8 @@ export function getCameraPhase(): CameraPhase {
   return phase
 }
 
-/** True while the camera rig is allowed to move the camera. */
-export function rigOwnsCamera(): boolean {
+/** True while the intro reveal is still running (or about to). */
+export function introActive(): boolean {
   return phase === 'waiting' || phase === 'intro'
 }
 

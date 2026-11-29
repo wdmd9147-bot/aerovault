@@ -15,14 +15,31 @@ planet plus a soft halo against space. It is strongest at the edge, brighter
 on the sunlit side and almost absent on the night side. It's procedural
 (shader only), so it adds no imagery and needs no extra credit.
 
-**Milestone 4:** a cinematic camera intro. The page opens on a wide shot of
-Earth and swings in on a slow arc to the resting view over about 6 seconds,
-then the "Drag to orbit" hint fades in. It plays once per page load. Any drag,
-scroll or pinch ends it immediately, and the camera stays under user control
-from then on. With reduced motion, the page opens directly on the resting view.
-The path is a pure function of one progress value
-(`src/animation/cameraProgress.ts`), so a later GSAP ScrollTrigger can drive
-the same value. GSAP isn't installed yet.
+**Milestone 4:** a cinematic camera intro, followed by user-controlled orbit
+and zoom.
+
+**Milestone 5:** a scroll-controlled camera.
+- **The page:** it opens with a short reveal that settles on a wide shot of
+  Earth (7 Earth radii). Scrolling down moves the camera along a smooth arc
+  through the original resting view to a close orbital view (2.2 radii), and
+  scrolling up reverses it. The camera always points at Earth's centre.
+- **Controls:**
+
+  | Input | Desktop | Mobile |
+  |---|---|---|
+  | Scroll the page | Mouse wheel or trackpad scroll | Vertical swipe |
+  | Orbit | Drag | Horizontal swipe |
+  | Zoom | Pinch, or Ctrl/⌘ + wheel | Two-finger pinch |
+
+- **No fighting:** your orbit and zoom are an offset on top of the scroll
+  path, so they're kept while you scroll.
+- **The intro:** it blends into the live scroll pose. Scrolling during it, or
+  reloading halfway down the page, never makes the camera jump. Touching the
+  controls during the intro ends it at once and hands the camera to you.
+- **Reduced motion:** no intro. The camera follows the scroll directly, with
+  no smoothing and no sideways or vertical swing.
+- **GSAP:** ScrollTrigger (`gsap` 3.15, standard no-charge licence) is used
+  only in `src/animation/scrollCamera.ts`.
 
 ## Getting started
 
@@ -59,11 +76,13 @@ scripts/fetch-textures.mjs Downloads and resizes the textures
 src/
   main.tsx, App.tsx        Entry point and page layout
   animation/
-    cameraPath.ts          Shots + easing: progress (0-1) → camera position
-    cameraProgress.ts      Shared progress value + intro phase (waiting/intro/done/user)
+    cameraPath.ts          Shots, scroll path (monotone cubic), user-offset maths
+    cameraProgress.ts      Shared scroll progress + intro phase (waiting/intro/done/user)
+    scrollCamera.ts        ScrollTrigger: scroll track → progress (only GSAP import)
+    motion.ts              prefers-reduced-motion flag
   scene/
     Experience.tsx         Canvas, camera, lights, controls
-    CameraRig.tsx          Plays the intro once, hands the camera to the user
+    CameraRig.tsx          Each frame: (intro ⊕ smoothed scroll pose) + user offset
     ResponsiveCamera.tsx   Keeps the planet in frame on portrait screens
     SceneErrorBoundary.tsx Keeps the page alive if a 3D asset fails
     constants.ts           Scale, tilt, speeds, sun direction, camera shots

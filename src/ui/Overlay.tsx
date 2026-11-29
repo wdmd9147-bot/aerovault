@@ -35,7 +35,12 @@ export function Overlay({ sceneError }: OverlayProps) {
       <footer className="overlay__footer">
         {/* Kept in the layout (opacity only) so the footer never shifts. */}
         <p className={`overlay__hint${showHint ? ' overlay__hint--visible' : ''}`}>
-          Drag to orbit · Scroll or pinch to zoom
+          <span className="overlay__hint-pointer">
+            Scroll to explore · Drag to orbit · Pinch or Ctrl/⌘ + scroll to zoom
+          </span>
+          <span className="overlay__hint-touch">
+            Swipe up to explore · Drag sideways to orbit · Pinch to zoom
+          </span>
         </p>
         <p className="overlay__credit">
           Earth imagery:{' '}
