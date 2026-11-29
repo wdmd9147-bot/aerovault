@@ -1,0 +1,171 @@
+@import "tailwindcss";
+
+/* ───────────────────────── Design tokens ───────────────────────── */
+:root {
+  --bg: #05060a;
+  --fg: #eceef3;
+  --muted: #8b90a0;
+  --line: rgb(255 255 255 / 0.1);
+  --accent: #7cc4ff;
+  --thrust: #ff8a4c;
+  --glass: rgb(12 14 22 / 0.55);
+  --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-thrust: var(--thrust);
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-mono);
+  --font-serif: var(--font-serif);
+}
+
+/* ───────────────────────── Base ───────────────────────── */
+html {
+  background: var(--bg);
+}
+
+body {
+  background: transparent;
+  color: var(--fg);
+  font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+  font-feature-settings: "ss01", "cv11";
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--bg);
+}
+
+/* ───────────────────────── Typography ───────────────────────── */
+@utility display {
+  font-weight: 500;
+  line-height: 0.95;
+  letter-spacing: -0.045em;
+  text-wrap: balance;
+}
+
+@utility serif-accent {
+  font-family: var(--font-serif), ui-serif, Georgia, serif;
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+}
+
+@utility eyebrow {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  color: var(--muted);
+}
+
+/* ───────────────────────── Surfaces ───────────────────────── */
+@utility glass {
+  background: var(--glass);
+  border: 1px solid var(--line);
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+}
+
+@utility link-underline {
+  background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
+  transition: background-size 0.6s var(--ease-expo);
+  &:hover {
+    background-size: 100% 1px;
+  }
+}
+
+.card {
+  position: relative;
+  transition: background-color 0.6s var(--ease-expo);
+}
+.card:hover {
+  background-color: rgb(255 255 255 / 0.025);
+}
+
+/* ───────────────────────── Controls ───────────────────────── */
+.range {
+  appearance: none;
+  height: 2px;
+  background: var(--line);
+  border-radius: 999px;
+}
+.range::-webkit-slider-thumb {
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 999px;
+  background: var(--fg);
+  cursor: pointer;
+}
+.range::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--fg);
+  cursor: pointer;
+}
+
+/* 3D hotspot markers, pinned to the model by <ScreenAnchors> */
+.hotspot {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 10;
+  width: 18px;
+  height: 18px;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.9);
+  box-shadow: 0 0 0 4px rgb(124 196 255 / 0.25);
+  cursor: pointer;
+  transition: background-color 0.4s, box-shadow 0.4s;
+}
+.hotspot::after {
+  content: "";
+  position: absolute;
+  inset: -8px;
+  border-radius: inherit;
+  border: 1px solid rgb(255 255 255 / 0.5);
+  animation: hotspot-pulse 2.4s var(--ease-expo) infinite;
+}
+.hotspot:hover,
+.hotspot[data-active="true"] {
+  background: var(--accent);
+  box-shadow: 0 0 0 6px rgb(124 196 255 / 0.35);
+}
+
+@keyframes hotspot-pulse {
+  from { transform: scale(0.6); opacity: 1; }
+  to { transform: scale(1.8); opacity: 0; }
+}
+
+/* ───────────────────────── Motion ───────────────────────── */
+/* Hide split-text targets until GSAP has split them (prevents a flash). */
+@media (prefers-reduced-motion: no-preference) {
+  [data-reveal] {
+    visibility: hidden;
+  }
+}
+@media (scripting: none) {
+  [data-reveal] {
+    visibility: visible;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
