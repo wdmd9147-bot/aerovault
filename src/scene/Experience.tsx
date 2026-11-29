@@ -2,6 +2,7 @@ import { OrbitControls } from '@react-three/drei'
 import { Canvas } from '@react-three/fiber'
 import { Suspense } from 'react'
 import { ACESFilmicToneMapping } from 'three'
+import { Atmosphere } from './bodies/Atmosphere'
 import { Earth } from './bodies/Earth'
 import { Starfield } from './bodies/Starfield'
 import { ResponsiveCamera } from './ResponsiveCamera'
@@ -40,6 +41,7 @@ export function Experience({ onSceneError }: ExperienceProps) {
       <SceneErrorBoundary onError={onSceneError}>
         <Suspense fallback={null}>
           <Earth />
+          <Atmosphere />
         </Suspense>
       </SceneErrorBoundary>
 

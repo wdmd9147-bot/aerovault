@@ -26,6 +26,14 @@ export const CLOUD_RADIUS = EARTH_RADIUS * 1.006
  */
 export const CLOUD_DRIFT_SPEED = EARTH_ROTATION_SPEED * 0.1
 
+/**
+ * Atmosphere shells (visual, not to scale: the real ~100 km atmosphere is
+ * ≈ 0.016 Earth radii). The rim shell sits just above the clouds; the halo
+ * shell extends past the limb so the glow is visible against space.
+ */
+export const ATMOSPHERE_RIM_RADIUS = EARTH_RADIUS * 1.015
+export const ATMOSPHERE_HALO_RADIUS = EARTH_RADIUS * 1.06
+
 /** Direction *towards* the Sun in world space (normalised). */
 export const SUN_DIRECTION = new Vector3(-1, 0.25, 0.6).normalize()
 

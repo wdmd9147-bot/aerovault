@@ -10,6 +10,11 @@ orbit and zoom, and a responsive layout.
 from NASA's Blue Marble cloud map. It is lit by the same Sun as the surface,
 faintly visible at night, and drifts slowly over the rotating planet.
 
+**Milestone 3:** a subtle blue atmospheric glow: a thin edge glow over the
+planet plus a soft halo against space. It is strongest at the edge, brighter
+on the sunlit side and almost absent on the night side. It's procedural
+(shader only), so it adds no imagery and needs no extra credit.
+
 ## Getting started
 
 Requires Node 20.19+ (developed on Node 22).
@@ -51,9 +56,11 @@ src/
     constants.ts           Scale, axial tilt, rotation/drift speeds, sun direction
     bodies/Earth.tsx       Earth mesh, textures, rotation
     bodies/Clouds.tsx      Cloud shell (child of the Earth mesh), slow drift
+    bodies/Atmosphere.tsx  Edge glow + halo shells (additive, drawn after clouds)
     bodies/Starfield.tsx   Background stars
     shaders/earthShader.ts Day/night blend across the terminator
     shaders/cloudShader.ts Cloud opacity threshold + day/night cloud lighting
+    shaders/atmosphereShader.ts  Edge glow (viewing angle) + sunlit-side scaling
   ui/Overlay.tsx           Title, hints, loader, credits
   styles/global.css
 ```
