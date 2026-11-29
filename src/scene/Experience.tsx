@@ -20,9 +20,13 @@ const initialCameraPosition = shotToPosition(
 )
 const sunPosition = SUN_DIRECTION.clone().multiplyScalar(SUN_DISTANCE)
 
-type ExperienceProps = { onSceneError: (error: Error) => void }
+type ExperienceProps = {
+  onSceneError: (error: Error) => void
+  /** False pauses rendering (e.g. while the hero covers the viewport). */
+  active?: boolean
+}
 
-export function Experience({ onSceneError }: ExperienceProps) {
+export function Experience({ onSceneError, active = true }: ExperienceProps) {
   const wrapperRef = useRef<HTMLDivElement>(null)
 
   // OrbitControls drives this invisible stand-in, never the real camera: its
@@ -52,6 +56,7 @@ export function Experience({ onSceneError }: ExperienceProps) {
     <div className="experience" ref={wrapperRef}>
       <Canvas
         className="experience-canvas"
+        frameloop={active ? 'always' : 'never'}
         dpr={[1, 2]}
         camera={{
           position: initialCameraPosition,

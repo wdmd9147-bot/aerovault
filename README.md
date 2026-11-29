@@ -50,6 +50,22 @@ simply visible with reduced motion. The frosted panels keep text at ≥ 4.5:1
 contrast even over white cloud. The content ignores pointer input, so all 3D
 controls still work over it.
 
+**Milestone 7: homepage redesign.** The page now opens on a cinematic hero:
+- **SMDL-01:** an original concept spaceplane built entirely from Three.js
+  geometry (`src/scene/hero/Spaceplane.tsx`): lifting-body fuselage, cranked
+  delta wing, canted wingtip fins, canards, dorsal fin, glass canopy,
+  three-engine cluster with glowing exhaust, panel lines and navigation
+  lights. Metallic materials reflect studio light panels rendered in the
+  scene, with no HDR download.
+- **Background:** a procedural planet with a thin sunlit edge and the same
+  atmosphere glow as the Earth section, plus stars.
+- **Motion:** a slow camera fly-in and drift, subtle roll and yaw of the
+  craft, and mouse parallax on desktop. Reduced motion shows a still frame.
+- **Page:** fixed navigation, a bold headline and two calls to action.
+- **Rendering:** the hero canvas renders only while it's on screen, and the
+  Earth canvas is paused while the hero covers it. Only one 3D scene renders
+  at a time, and the Earth intro plays as the hero scrolls away.
+
 ## Getting started
 
 Requires Node 20.19+ (developed on Node 22).
@@ -99,10 +115,15 @@ src/
     bodies/Clouds.tsx      Cloud shell (child of the Earth mesh), slow drift
     bodies/Atmosphere.tsx  Edge glow + halo shells (additive, drawn after clouds)
     bodies/Starfield.tsx   Background stars
+    hero/Spaceplane.tsx    Original procedural spaceplane (SMDL-01)
+    hero/HeroPlanet.tsx    Procedural background planet + atmosphere
+    hero/HeroScene.tsx     Hero canvas: lighting, reflections, cinematic camera
     shaders/earthShader.ts Day/night blend across the terminator
     shaders/cloudShader.ts Cloud opacity threshold + day/night cloud lighting
     shaders/atmosphereShader.ts  Edge glow (viewing angle) + sunlit-side scaling
+  sections/Hero.tsx        Homepage hero (headline, calls to action, 3D canvas)
   sections/EarthHome.tsx   Chapter 01: Earth — Our Home
+  ui/NavBar.tsx            Fixed navigation + call to action
   ui/Overlay.tsx           Title, hints, loader, credits
   ui/useReveal.ts          Reveal-on-scroll for section blocks
   styles/global.css

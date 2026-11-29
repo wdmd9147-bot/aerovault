@@ -13,10 +13,11 @@ export function Overlay({ sceneError }: OverlayProps) {
 
   return (
     <div className="overlay">
-      <header className="overlay__header">
-        <p className="overlay__eyebrow">Space Mission Design Lab</p>
-        <h1 className="overlay__title">Earth</h1>
-      </header>
+      <div className="overlay__header">
+        {/* The page's h1 is the hero headline; this is a visual label. */}
+        <p className="overlay__eyebrow">Live view</p>
+        <p className="overlay__title">Earth</p>
+      </div>
 
       {sceneError && (
         <div className="overlay__loader overlay__error" role="alert">

@@ -24,7 +24,7 @@ export function EarthHome() {
   useReveal(sectionRef)
 
   return (
-    <section className="story" aria-labelledby="earth-home-title" ref={sectionRef}>
+    <section className="story" id="our-home" aria-labelledby="earth-home-title" ref={sectionRef}>
       <div className="story__block story__panel" data-reveal>
         <p className="story__eyebrow">Chapter 01</p>
         <h2 className="story__title" id="earth-home-title">
